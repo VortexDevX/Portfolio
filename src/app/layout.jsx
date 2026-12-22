@@ -27,7 +27,7 @@ export const metadata = {
   metadataBase: new URL("https://vxdev.in/"),
   title: "Vaibhav Patel — Full-Stack Developer",
   description:
-    "Full-Stack Developer and Computer Engineering student in Ahmedabad building web applications, multi-tenant SaaS platforms, and Android companion apps with React, Next.js, Node.js, and TypeScript.",
+    "Full-Stack Developer and Computer Engineering student in Ahmedabad building multi-tenant SaaS, real-time dashboards, and backend APIs with React, Next.js, Node.js, TypeScript, MongoDB, and PostgreSQL.",
   keywords: [
     "Vaibhav Patel",
     "Full-Stack Developer",
@@ -58,12 +58,12 @@ export const metadata = {
     siteName: "Vaibhav Patel",
     title: "Vaibhav Patel — Full-Stack Developer",
     description:
-      "Full-Stack Developer and Computer Engineering student building web applications, multi-tenant SaaS platforms, and Android companion apps.",
+      "Multi-tenant SaaS, real-time dashboards, and backend APIs built with React, Next.js, Node.js, TypeScript, MongoDB, and PostgreSQL.",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/og.png",
+        url: "/og.png?v=2",
         width: 1200,
         height: 630,
         alt: "Vaibhav Patel — Full-Stack Developer",
@@ -74,8 +74,8 @@ export const metadata = {
     card: "summary_large_image",
     title: "Vaibhav Patel — Full-Stack Developer",
     description:
-      "Full-Stack Developer and Computer Engineering student building web applications, multi-tenant SaaS platforms, and Android companion apps.",
-    images: ["/og.png"],
+      "Multi-tenant SaaS, real-time dashboards, and backend APIs built with React, Next.js, Node.js, TypeScript, MongoDB, and PostgreSQL.",
+    images: ["/og.png?v=2"],
   },
   robots: {
     index: true,
