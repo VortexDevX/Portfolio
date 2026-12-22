@@ -1,9 +1,11 @@
-import ClientApp from '../components/ClientApp';
+import HomeSlice from "../components/HomeSlice";
+
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Page() {
-  return (
-    <main className="w-screen h-screen">
-      <ClientApp />
-    </main>
-  );
+  return <HomeSlice />;
 }

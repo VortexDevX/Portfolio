@@ -4,36 +4,31 @@ const config = {
   theme: {
     extend: {
       colors: {
-        // ── Midnight Atelier tokens ─────────────────────────────
-        night:          '#080A0D',
-        graphite:       '#12151A',
-        mist:           '#E8ECE7',
-        ash:            '#AEB7B1',
-        signal:         '#7CF7C8',
-        ember:          '#FF6B4A',
-        violetShadow:   '#4B3F72',
-        steel:          '#6F7D8C',
-
-        // Legacy aliases used by existing components.
-        void:     '#080A0D',
-        pit:      '#0D0F12',
-        surface:  '#12151A',
-        edge:     '#45474A',
-        accent:   '#7CF7C8',
-        dim:      '#6F7D8C',
-
-        // ── Text scale ───────────────────────────────────────────
-        // Use Tailwind's built-in gray scale for text.
-        // Mapping for reference:
-        // Primary text   → text-white / text-gray-100
-        // Secondary text → text-gray-300 / text-gray-400
-        // Muted text     → text-gray-500
-        // Ghost text     → text-gray-600 / text-gray-700
+        canvas:        '#F7F6F2',
+        surface:       '#FFFFFF',
+        subtle:        '#ECEAE3',
+        line:          '#E2DFD7',
+        'line-strong': '#C7C3B8',
+        ink:           '#141413',
+        'ink-secondary': '#3C3C39',
+        'ink-muted':   '#52524E',
+        accent:        '#1E40AF',
+        'accent-soft': '#EDF1FA',
+        'accent-hover':'#1E3A8A',
+        'tint-autosecure': '#E4EEF8',
+        'tint-chronicle':  '#F0EBFA',
+        'tint-shadowcore': '#E4E2EC',
+        'tint-luxora':     '#F5EFE1',
+        'tint-valorant':   '#F4E6E5',
       },
       fontFamily: {
-        sans:  ['var(--font-body)',       'system-ui',  'sans-serif'],
-        serif: ['var(--font-display)',    'Georgia',    'serif'],
-        mono:  ['var(--font-space-mono)', 'Menlo',      'monospace'],
+        display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        sans:    ['var(--font-body)', 'system-ui', 'sans-serif'],
+        mono:    ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      boxShadow: {
+        device: '0 18px 40px -16px rgba(20, 20, 19, 0.34)',
+        plate:  '0 12px 32px -18px rgba(20, 20, 19, 0.16)',
       },
     },
   },

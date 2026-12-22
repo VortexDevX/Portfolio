@@ -1,55 +1,55 @@
 export const autosecureCaseStudy = {
-  eyebrow: "Commercial B2B SaaS Case Study",
+  eyebrow: "B2B SaaS Case Study",
   title: "AutoSecure",
   subtitle:
-    "Multi-Tenant Insurance Operations, Document, Billing, and Compliance SaaS Platform",
+    "Multi-Tenant Insurance Operations & Compliance Platform",
   liveUrl: "https://autosecure.vxdev.in",
-  repositoryLabel: "No source repository",
+  repositoryLabel: "No public source repository",
   summary:
-    "A production-ready multi-tenant SaaS platform built for managing insurance policies and licenses across multiple organizations with secure document storage, subscription management, audit logs, reminders, and role-based access control.",
+    "A multi-tenant SaaS platform built for managing insurance policies and licenses across multiple organizations with document storage, subscription quotas, audit logs, reminders, and role-based access control.",
   productSurfaces: [
     "Public website for support, authentication, and legal documents",
     "Organization dashboard for agency owners, admins, and users",
     "Super-admin console for platform operators",
-    "Android mobile app through Capacitor",
+    "Android mobile app built with Capacitor",
   ],
   stats: [
     { label: "Product type", value: "B2B SaaS" },
     { label: "Tenancy", value: "Multi-tenant" },
     { label: "Runtime", value: "Web + Android" },
-    { label: "Source code", value: "Not available" },
+    { label: "Source code", value: "Private" },
   ],
   media: [
     {
       title: "Public home",
       caption:
-        "Public SaaS entry point with support, authentication access, and published legal documents.",
+        "Public SaaS entry point with support links, authentication access, and published legal documents.",
       src: "/texture/home.webp",
-      alt: "AutoSecure product visual",
+      alt: "AutoSecure public landing page with support, authentication, and legal document links",
       status: "Available",
     },
     {
       title: "Dashboard overview",
       caption:
-        "Renewal counters, organization activity, analytics, notifications, and operational shortcuts.",
+        "Renewal counters, organization activity, masked financial summaries, notifications, and security guardrails.",
       src: "/texture/dashboard.webp",
-      alt: "AutoSecure dashboard view",
+      alt: "AutoSecure operations dashboard showing renewal counters, completion rate, masked financial totals, and MFA guardrails",
       status: "Available",
     },
     {
       title: "Policy operations",
       caption:
-        "Policy listing, creation, details, document upload, email attachments, and tenant-safe record operations.",
+        "Policy listing, creation, details, document upload, email attachments, and tenant-scoped record operations.",
       src: "/texture/policy.webp",
-      alt: "AutoSecure policy operations",
+      alt: "AutoSecure policy operations interface displaying policy records, filters, and document actions",
       status: "Available",
     },
     {
       title: "Billing page",
       caption:
-        "Plans, seats, current-period quota, upload limits, add-ons, and server-side payment verification.",
+        "Plans, seats, current-period quotas, upload limits, add-ons, and server-side payment verification.",
       src: "/texture/billing.webp",
-      alt: "AutoSecure billing page",
+      alt: "AutoSecure billing view listing subscription plans, seat counts, and current-period usage quotas",
       status: "Available",
     },
     {
@@ -57,7 +57,7 @@ export const autosecureCaseStudy = {
       caption:
         "Organizations, diagnostics, plans, feature gates, backups, and global platform settings.",
       src: "/texture/super-admin.webp",
-      alt: "AutoSecure super-admin console",
+      alt: "AutoSecure super-admin console for managing organizations, feature gates, backups, and settings",
       status: "Available",
     },
     {
@@ -65,27 +65,27 @@ export const autosecureCaseStudy = {
       caption:
         "Capacitor wrapper with native secure token storage, file save/share, network/app-state events, and back-button handling.",
       src: "/texture/android-app.webp",
-      alt: "AutoSecure Android app",
+      alt: "AutoSecure Android mobile application screen running inside the Capacitor wrapper",
       status: "Available",
     },
   ],
   problem:
-    "Many insurance agencies still manage policies, license records, renewals, documents, payments, and team access through spreadsheets, folders, messaging apps, email threads, and manual notes. That makes records hard to search, renewal follow-ups easy to miss, documents hard to protect, identifiers dangerous to mutate, team access difficult to control, and backups hard to handle.",
+    "Many insurance agencies manage policies, license records, renewals, documents, payments, and team access across spreadsheets, local folders, messaging apps, and email threads. That makes records difficult to search, renewal follow-ups easy to miss, documents harder to protect, editable identifiers fragile, team access hard to restrict, and backups inconsistent.",
   solution:
-    "AutoSecure replaces scattered workflows with one centralized multi-tenant platform. Backend middleware and controllers enforce authentication, authorization, tenant isolation, feature access, file access, and sensitive operations while the frontend adapts the interface to each user's role and organization access.",
+    "AutoSecure consolidates those workflows into one multi-tenant platform. Backend middleware and controllers enforce authentication, authorization, tenant isolation, feature access, file access, and sensitive operations while the frontend adapts the interface to each user's role and active organization.",
   featureGroups: [
     {
       title: "Insurance operations",
       items: [
-        "Tenant-safe policy and license lifecycle with create, edit, filter, detail, and delete flows",
-        "Secure Aadhaar, PAN, policy, and license document uploads",
+        "Tenant-scoped policy and license lifecycle with create, edit, filter, detail, and delete flows",
+        "Aadhaar, PAN, policy, and license document uploads with key-based retrieval",
         "Renewal counters, calendar/event data, reminders, and notifications",
       ],
     },
     {
       title: "SaaS platform layer",
       items: [
-        "Multi-tenant organization workspaces with role-based access",
+        "Multi-tenant organization workspaces with role-based access control",
         "Plans with billing-period policy and upload quotas",
         "Add-ons, extra seats, direct quota grants, and optional seat renewal",
       ],
@@ -93,7 +93,7 @@ export const autosecureCaseStudy = {
     {
       title: "Operator controls",
       items: [
-        "Super-admin organization management and feature bypasses",
+        "Super-admin organization management and feature overrides",
         "Backup create, list, download, restore, delete, and settings workflows",
         "Site branding, maintenance, security, email, integration, and support settings",
       ],
@@ -127,13 +127,16 @@ export const autosecureCaseStudy = {
       "TypeScript",
       "MongoDB",
       "Mongoose",
-      "JWT authentication",
-      "Cookie browser auth",
-      "Bearer-token mobile auth",
-      "CSRF protection",
-      "Role, permission, subscription, and feature middleware",
-      "Multer uploads",
-      "Helmet, CORS, and rate limiting",
+      "JWT",
+      "Cookie Auth",
+      "Bearer Auth",
+      "CSRF",
+      "RBAC Middleware",
+      "Subscription Guards",
+      "Multer",
+      "Helmet",
+      "CORS",
+      "Rate Limiting",
     ],
     integrations: [
       "Cloudflare R2",
@@ -153,7 +156,7 @@ export const autosecureCaseStudy = {
     "Express API under /api/v1",
     "MongoDB via Mongoose",
     "Cloudflare R2 for documents and backups",
-    "Resend, Razorpay and backup scheduler",
+    "Resend, Razorpay, and backup scheduler",
   ],
   backendLayers: [
     {
@@ -174,11 +177,11 @@ export const autosecureCaseStudy = {
     },
     {
       title: "Models",
-      body: "Mongoose schemas, indexes, hooks, encryption transforms, and safe JSON behavior.",
+      body: "Mongoose schemas, indexes, hooks, encryption transforms, and safe JSON serialization.",
     },
     {
       title: "Presenters",
-      body: "Shape API-safe responses and mask sensitive output where needed.",
+      body: "Shape API-safe responses and mask sensitive fields where required.",
     },
   ],
   requestFlows: [
@@ -207,21 +210,21 @@ export const autosecureCaseStudy = {
   architectureNotes: [
     {
       title: "Storage architecture",
-      body: "Policy and license documents live in Cloudflare R2. New file records store full object keys such as storage_key or storagePrefix so editable business identifiers like policy numbers do not break file access. Download, delete, and email attachment flows prefer key-based access and fall back to legacy paths only for older records.",
+      body: "Policy and license documents live in Cloudflare R2. New file records store full object keys (storage_key or storagePrefix) so editable business identifiers like policy numbers do not break file access. Download, delete, and email attachment flows prefer key-based access and fall back to legacy paths only for older records.",
     },
     {
       title: "Billing architecture",
-      body: "Plans define seats, policy creation quota, upload quota, export access, analytics access, and audit-log access. Razorpay order IDs are bound to server-side purchase payloads before verification so the browser cannot change plan IDs, seat quantities, quota types, or pack counts during verification.",
+      body: "Plans define seats, policy creation quotas, upload quotas, export access, analytics access, and audit-log access. Razorpay order IDs are bound to server-side purchase payloads before verification so the client cannot alter plan IDs, seat quantities, quota types, or pack counts during verification.",
     },
     {
       title: "Backup architecture",
-      body: "Backups are created on-demand or through a scheduler. Backup filenames are validated against the generated filename pattern before download, restore, or delete operations. Backups are stored in Cloudflare R2 and can be downloaded, restored, or deleted through the super-admin console.",
+      body: "Backups run on demand or via scheduler. Backup filenames are validated against the generated filename pattern before download, restore, or delete operations. Backups are stored in Cloudflare R2 and managed through the super-admin console.",
     },
   ],
   challenges: [
     {
       title: "Multi-tenant isolation",
-      body: "Tenant-scoped resources include organizationId, and backend controllers/middleware enforce organization-aware queries. Frontend checks improve UX, but backend checks remain authoritative.",
+      body: "Tenant-scoped resources include organizationId, and backend controllers and middleware enforce organization-aware queries. Frontend checks guide UX, while backend checks remain authoritative.",
     },
     {
       title: "Mutable policy numbers",
@@ -237,30 +240,28 @@ export const autosecureCaseStudy = {
     },
   ],
   securityDecisions: [
-    "Environment variables are not exposed in the frontend.",
-    "Protected routes prevent unauthorized access.",
-    "Sensitive actions are handled through backend validation.",
-    "Demo data should be used in screenshots instead of real user data.",
+    "Server-only environment variables are kept out of client bundles.",
+    "Protected routes and backend validation guard sensitive operations.",
     "Backend authorization is authoritative; frontend role checks are UX only.",
-    "Organization data access is scoped by tenant.",
-    "Browser requests use CSRF protection.",
-    "Mobile requests use Bearer tokens from native secure storage.",
-    "Password hashes and sensitive auth fields are excluded from normal selection/JSON output.",
-    "Selected PII fields are encrypted or masked.",
+    "Organization data access is scoped by tenant identifier.",
+    "Browser requests require CSRF protection on unsafe methods.",
+    "Mobile requests use Bearer tokens stored via native secure storage.",
+    "Password hashes and sensitive auth fields are excluded from normal selection and JSON output.",
+    "Selected PII fields are encrypted or masked in responses.",
     "File access goes through authenticated backend routes or signed R2 URLs.",
     "Backup filenames are validated before download, restore, or delete.",
-    "Razorpay verification uses server-side tracked orders.",
-    "Feature gates protect license and email APIs.",
-    "Audit logs track important user, file, billing, backup, and organization operations.",
+    "Razorpay verification checks against server-side tracked order payloads.",
+    "Feature gates protect license and email API endpoints.",
+    "Audit logs record user, file, billing, backup, and organization actions.",
   ],
   lessons: [
-    "How to design a real multi-tenant SaaS beyond simple CRUD screens.",
-    "How to keep backend checks authoritative while still building role-aware frontend UX.",
-    "Why stable file keys matter when business identifiers can change.",
-    "How to support browser and Android WebView authentication in one product.",
-    "How to handle subscription behavior with seats, quotas, renewals, add-ons, and admin overrides.",
-    "How to build operational tools such as backups, diagnostics, and audit logs.",
-    "How to debug production-style attachment bugs from logs and storage lookup paths.",
-    "How to hide exclusive features from unauthorized organizations while still enforcing backend gates.",
+    "Designing multi-tenant SaaS boundaries beyond single-tenant CRUD screens.",
+    "Keeping backend authorization authoritative alongside role-aware frontend UX.",
+    "Decoupling file storage keys from editable business identifiers.",
+    "Supporting browser cookie auth and Android WebView Bearer auth in one codebase.",
+    "Modeling subscription seats, quotas, renewals, add-ons, and operator overrides.",
+    "Building operational tooling for backups, diagnostics, and audit traceability.",
+    "Tracing attachment retrieval bugs across application logs and object storage paths.",
+    "Hiding restricted features in the UI while enforcing gates on every backend endpoint.",
   ],
 };

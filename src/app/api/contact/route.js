@@ -52,9 +52,16 @@ function isRateLimited(ip) {
 function hasAllowedOrigin(request) {
   const origin = request.headers.get("origin");
   if (!origin) return true;
-  const allowedOrigin = process.env.NEXT_PUBLIC_SITE_URL;
-  if (allowedOrigin) return origin === new URL(allowedOrigin).origin;
-  return origin === new URL(request.url).origin;
+  const allowedOrigins = new Set([new URL(request.url).origin]);
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
+  if (configuredOrigin) {
+    try {
+      allowedOrigins.add(new URL(configuredOrigin).origin);
+    } catch {
+      // Ignore malformed NEXT_PUBLIC_SITE_URL and rely on request origin.
+    }
+  }
+  return allowedOrigins.has(origin);
 }
 
 function validatePayload(payload) {

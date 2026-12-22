@@ -1,5 +1,6 @@
 import "./globals.css";
 import localFont from "next/font/local";
+import MotionProvider from "../components/MotionProvider";
 
 const body = localFont({
   src: "./fonts/IBMPlexSans-Variable.woff2",
@@ -9,41 +10,55 @@ const body = localFont({
 });
 
 const display = localFont({
-  src: "./fonts/EBGaramond-Variable.woff2",
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
   display: "swap",
   variable: "--font-display",
-  weight: "400 800",
+  weight: "300 700",
 });
 
 const mono = localFont({
   src: "./fonts/JetBrainsMono-Variable.woff2",
   display: "swap",
-  variable: "--font-space-mono",
+  variable: "--font-mono",
   weight: "100 800",
 });
 
 export const metadata = {
-  metadataBase: new URL("https://vpatel.vercel.app"),
-  title: "Vaibhav Patel | Full-Stack Developer",
+  metadataBase: new URL("https://vxdev.in/"),
+  title: "Vaibhav Patel — Full-Stack Developer",
   description:
-    "Computer Engineering student and Full-Stack Developer building scalable web applications, multi-tenant SaaS platforms, and modern user experiences.",
+    "Full-Stack Developer and Computer Engineering student in Ahmedabad building web applications, multi-tenant SaaS platforms, and Android companion apps with React, Next.js, Node.js, and TypeScript.",
   keywords: [
-    "Full Stack Developer",
+    "Vaibhav Patel",
+    "Full-Stack Developer",
+    "Computer Engineering",
     "React",
     "Next.js",
+    "TypeScript",
     "Node.js",
-    "SaaS",
-    "Web Applications",
-    "Portfolio",
-    "Vaibhav Patel",
-    "Computer Engineering",
+    "Express.js",
+    "MongoDB",
+    "PostgreSQL",
+    "Multi-Tenant SaaS",
+    "Ahmedabad",
   ],
-  authors: [{ name: "Vaibhav Patel" }],
+  authors: [{ name: "Vaibhav Patel", url: "https://vxdev.in/" }],
   creator: "Vaibhav Patel",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
-    title: "Vaibhav Patel | Full-Stack Developer",
+    url: "https://vxdev.in/",
+    siteName: "Vaibhav Patel",
+    title: "Vaibhav Patel — Full-Stack Developer",
     description:
-      "Building scalable web applications, multi-tenant SaaS platforms, and modern user experiences.",
+      "Full-Stack Developer and Computer Engineering student building web applications, multi-tenant SaaS platforms, and Android companion apps.",
     type: "website",
     locale: "en_US",
     images: [
@@ -51,15 +66,15 @@ export const metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Vaibhav Patel - Full-Stack Developer",
+        alt: "Vaibhav Patel — Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vaibhav Patel | Full-Stack Developer",
+    title: "Vaibhav Patel — Full-Stack Developer",
     description:
-      "Computer Engineering student and Full-Stack Developer building production-ready web applications.",
+      "Full-Stack Developer and Computer Engineering student building web applications, multi-tenant SaaS platforms, and Android companion apps.",
     images: ["/og.png"],
   },
   robots: {
@@ -72,7 +87,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#080A0D",
+  themeColor: "#F7F6F2",
 };
 
 export default function RootLayout({ children }) {
@@ -82,8 +97,8 @@ export default function RootLayout({ children }) {
       className={`${body.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-night text-mist antialiased overflow-hidden selection:bg-signal selection:text-night">
-        {children}
+      <body className="bg-canvas text-ink font-sans antialiased overflow-x-clip selection:bg-accent-soft selection:text-accent">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

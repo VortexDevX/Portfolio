@@ -2,35 +2,40 @@
 
 ## Package Manager
 
-- Use npm and committed `package-lock.json`: `npm install`, `npm run dev`.
+- Use npm and the committed `package-lock.json`: `npm install`, `npm run dev`.
 
 ## File-Scoped Commands
 
-| Task               | Command                                        |
-| ------------------ | ---------------------------------------------- |
-| Lint               | `npx eslint path/to/file.tsx --max-warnings=0` |
-| Build              | `npm run build`                                |
-| Dead-code analysis | `npm run analyze`                              |
+| Task               | Command                                       |
+| ------------------ | --------------------------------------------- |
+| Lint               | `npx eslint path/to/file.jsx --max-warnings=0` |
+| Lint all           | `npm run lint`                                |
+| Build              | `npm run build`                               |
+| Dead-code analysis | `npm run analyze`                             |
 
-## Experience Contracts
+## Engineering & Experience Guardrails
 
-- Preserve dual surfaces: desktop uses WebGL/React Three Fiber; mobile is touch-first and zero-WebGL.
-- Do not force desktop canvas onto mobile or replace both surfaces with a generic shared card page.
-- Keep terminal/brutalist cinematic identity, but prioritize readable project facts, navigation, contact, and reduced motion.
-- Dispose Three.js resources/listeners/animation frames; cap DPR and effects for stable GPU/memory use.
-- Every portfolio claim, project link, technology, metric, and availability statement must be factual and current.
+- Never print internal aesthetic, theme, or style names (such as "Swiss", "Dossier", "Atelier", "Brutalist", "Editorial", "Terminal", or "Minimal") anywhere in UI copy, navigation, headings, metadata, or CSS class names.
+- Choose UI aesthetics, layouts, palettes, and typography based on the current task rather than treating any prior visual theme as permanent. Do not default to dark terminal/command-line aesthetics, fake boot/loading screens, custom dot cursors (`cursor: none`), or repetitive boxed card grids.
+- Prioritize clear visual hierarchy and breathing room over text dumps: keep one dominant focal point per viewport, keep homepage/card copy short and scannable, and use progressive disclosure (dedicated project/case-study views for deep architecture, specs, and long lists).
+- Make real use of the installed tech stack and well-justified libraries (for motion, transitions, icons, or purposeful interactive WebGL/3D) instead of shipping flat, static, plain-HTML-looking layouts or idle GPU scenes. When a design benefits from a library not yet installed, propose or add it intentionally rather than faking it weakly with bare CSS.
+- Keep desktop and mobile surfaces responsive, readable, and touch-friendly (`>=44px` tap targets, `>=16px` mobile inputs, `min-h-[100dvh]`, zero horizontal overflow); avoid forcing heavy desktop WebGL effects onto mobile viewports.
+- Support keyboard/focus accessibility, accessible color contrast, and `prefers-reduced-motion` across all views.
+- When using WebGL/Three.js or animations, dispose geometries, materials, textures, listeners, and animation frames on unmount, cap DPR and effects for stable GPU/memory use, and handle context loss/fallbacks gracefully.
+- Every portfolio claim, project link, technology, metric, and availability statement must be factual, current, and consistent with the codebase and `public/resume.tex`. Do not invent metrics, use placeholder URLs, or write hype/AI-cliché copy.
+- Check `docs/portfolio-design-brief.md` before proposing or executing major UI redesigns so decisions reflect the real project inventory and user feedback.
 
 ## Contact and Secrets
 
-- User-entered name/email/message remain request data, not deployment configuration.
-- Resend key and sender/site-owner delivery settings remain server-only; never expose them through client env or logs.
+- User-entered name, email, and message remain request data, not deployment configuration.
+- `RESEND_API_KEY`, `SENDER_EMAIL`, and `CONTACT_RECEIVER_EMAIL` remain server-only; never expose them through client env vars or logs.
 - Validate input, rate-limit, handle delivery failure honestly, and never show success before provider acceptance.
 
 ## Verification
 
-- Run lint with zero warnings, build, and analyze after structural changes.
-- Browser-test desktop fine-pointer WebGL and mobile touch surface separately: navigation, project modal/cards, contact success/failure, reduced motion, keyboard, console, performance, and overflow.
-- Build success alone does not prove GPU experience or email delivery; state live boundaries.
+- Run lint with zero warnings, build, and `npm run analyze` after structural changes.
+- Browser-test desktop fine-pointer and mobile touch surfaces separately: navigation, project details/modal, contact success/failure, reduced motion, keyboard focus, console errors, performance, and horizontal overflow.
+- Build success alone does not prove GPU rendering or live email delivery; state unverified live boundaries clearly.
 
 ## Git
 
