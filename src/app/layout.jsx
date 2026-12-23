@@ -46,6 +46,8 @@ export const metadata = {
   creator: "Vaibhav Patel",
   icons: {
     icon: [
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icon.png", sizes: "512x512", type: "image/png" },

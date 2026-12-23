@@ -14,7 +14,7 @@ export default function sitemap() {
 
   return [
     {
-      url: `${SITE_URL}/`,
+      url: SITE_URL,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 1,
