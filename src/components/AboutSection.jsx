@@ -47,20 +47,48 @@ export default function AboutSection() {
                   <p className="mt-3 max-w-[60ch] text-pretty text-base leading-[1.65] text-ink-secondary">
                     {item.summary}
                   </p>
-                  {item.link && (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover motion-reduce:transition-none"
-                    >
-                      <span>View internship work</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      />
-                    </a>
-                  )}
+                  <div className="mt-3 flex flex-col items-start gap-1">
+                    {item.link && (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover motion-reduce:transition-none"
+                      >
+                        <span>View internship work</span>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                        />
+                      </a>
+                    )}
+                    {item.highlights?.length > 0 && (
+                      <details className="group w-full">
+                        <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                          <span>Details</span>
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-xs transition-transform duration-150 group-open:rotate-45 motion-reduce:transition-none"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <ul className="mt-1 max-w-[60ch] space-y-2 pb-2 text-sm leading-relaxed text-ink-secondary">
+                          {item.highlights.map((highlight) => (
+                            <li key={highlight} className="flex items-start gap-2">
+                              <span
+                                aria-hidden="true"
+                                className="mt-0.5 font-mono text-xs text-accent"
+                              >
+                                —
+                              </span>
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

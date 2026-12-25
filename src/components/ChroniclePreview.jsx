@@ -77,6 +77,7 @@ export function ChronicleStage({
   darkAlt,
   lightSrc,
   lightAlt,
+  priority = false,
 }) {
   const prefersReduced = useReducedMotion();
   const isLight = mode === "light";
@@ -98,7 +99,7 @@ export function ChronicleStage({
             src={darkSrc}
             alt={darkAlt}
             fill
-            priority
+            priority={priority}
             sizes="(max-width: 1023px) 100vw, 800px"
             className="object-cover object-top"
           />
@@ -114,7 +115,6 @@ export function ChronicleStage({
             src={lightSrc}
             alt={lightAlt}
             fill
-            priority
             sizes="(max-width: 1023px) 100vw, 800px"
             className="object-cover object-top"
           />

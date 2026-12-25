@@ -1,5 +1,4 @@
 export const autosecureCaseStudy = {
-  eyebrow: "B2B SaaS Case Study",
   title: "AutoSecure",
   subtitle:
     "Multi-Tenant Insurance Operations & Compliance Platform",
@@ -148,16 +147,6 @@ export const autosecureCaseStudy = {
       "TOTP/MFA",
     ],
   },
-  architecture: [
-    "Browser or Android WebView",
-    "Next.js frontend",
-    "Cookies + CSRF for web requests",
-    "Bearer token from native bridge for mobile requests",
-    "Express API under /api/v1",
-    "MongoDB via Mongoose",
-    "Cloudflare R2 for documents and backups",
-    "Resend, Razorpay, and backup scheduler",
-  ],
   backendLayers: [
     {
       title: "Routes",

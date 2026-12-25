@@ -4,12 +4,9 @@ export const projects = [
   {
     id: 1,
     slug: "autosecure",
-    index: "01",
     title: autosecureCaseStudy.title,
     subtitle: "Multi-Tenant Insurance Operations & Compliance SaaS",
     category: "B2B SaaS · Web & Android",
-    status: "Live",
-    liveLabel: "Live site",
     summary:
       "Multi-tenant SaaS platform for insurance agencies managing policy lifecycles, driving licenses, client KYC documents, renewals, billing quotas, and audit logs across web and Android.",
     outcome:
@@ -43,12 +40,9 @@ export const projects = [
   {
     id: 2,
     slug: "chronicle",
-    index: "02",
     title: "Chronicle",
     subtitle: "Self-Hosted Media Tracker, Novel Reader & Android App",
     category: "Full-Stack · Android",
-    status: "Live",
-    liveLabel: "Live site",
     summary:
       "Self-hosted library and novel reading room for Anime, Manhwa, Donghua, and Light Novels pairing a Next.js App Router web app, private Cloudflare R2 chapter storage, and a Kotlin Android shell with persistent sessions and Firebase push alerts.",
     outcome:
@@ -85,12 +79,9 @@ export const projects = [
   {
     id: 3,
     slug: "shadowcore",
-    index: "03",
     title: "ShadowCore",
     subtitle: "Real-Time Discord Dashboard & Bot Manager",
     category: "Real-Time · Backend",
-    status: "Source",
-    liveLabel: "Source only",
     summary:
       "Discord management dashboard running Express REST APIs and Discord.js v14 in a single Node.js process with live Socket.IO updates.",
     outcome:
@@ -122,12 +113,9 @@ export const projects = [
   {
     id: 4,
     slug: "luxora",
-    index: "04",
     title: "Luxora",
     subtitle: "Multi-Role Full-Stack E-Commerce Platform",
     category: "Full-Stack · E-Commerce",
-    status: "Source",
-    liveLabel: "Source only",
     summary:
       "Full-stack e-commerce platform with separate shopper, vendor, and admin surfaces on a shared Express and MongoDB backend, handling catalog workflows, orders, promotions, Cloudinary media, and transactional email.",
     outcome:
@@ -160,12 +148,9 @@ export const projects = [
   {
     id: 5,
     slug: "valorant-circuit",
-    index: "05",
     title: "Valorant Circuit",
     subtitle: "Tournament Bracket & Match State Controller",
     category: "Web App · Tournament Platform",
-    status: "Live",
-    liveLabel: "Live site",
     summary:
       "Tournament management platform built for organizing brackets, match progression, map vetoes, standings, and public event views with validated server-side state transitions.",
     outcome:

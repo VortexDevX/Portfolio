@@ -1,4 +1,5 @@
 import { ArrowUpRight, Lock } from "lucide-react";
+import ArchitectureDiagram from "./ArchitectureDiagram";
 
 export function CaseStudyHero({
   title,
@@ -78,9 +79,12 @@ export function CaseStudyHero({
   );
 }
 
-export function CaseStudyRow({ title, intro, children }) {
+export function CaseStudyRow({ id, title, intro, children }) {
   return (
-    <section className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 border-t border-line px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-20">
+    <section
+      id={id}
+      className="mx-auto grid max-w-[1320px] scroll-mt-32 grid-cols-1 gap-8 border-t border-line px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-20"
+    >
       <div className="lg:col-span-4">
         <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink">
           {title}
@@ -93,26 +97,6 @@ export function CaseStudyRow({ title, intro, children }) {
       </div>
       <div className="min-w-0 lg:col-span-8">{children}</div>
     </section>
-  );
-}
-
-function ArchitectureFlow({ steps }) {
-  return (
-    <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {steps.map((step, idx) => (
-        <li
-          key={step}
-          className="flex items-start gap-3 rounded-xl bg-surface p-4 ring-1 ring-line"
-        >
-          <span className="mt-0.5 font-mono text-xs font-medium text-accent tabular-nums-clean">
-            {String(idx + 1).padStart(2, "0")}
-          </span>
-          <span className="text-sm font-medium leading-snug text-ink">
-            {step}
-          </span>
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -146,7 +130,7 @@ function StackGroups({ stack }) {
 
 export function CaseStudyOverview({ data }) {
   return (
-    <CaseStudyRow title="Problem and solution">
+    <CaseStudyRow id="overview" title="Problem and solution">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div>
           <h3 className="text-sm font-semibold text-ink-muted">Problem</h3>
@@ -184,12 +168,13 @@ export function CaseStudyOverview({ data }) {
 
 export function CaseStudyTechnicalSections({
   data,
+  diagramVariant,
   flowsTitle = "Key request flows",
   securityTitle = "Security and reliability",
 }) {
   return (
     <>
-      <CaseStudyRow title="Core capabilities">
+      <CaseStudyRow id="capabilities" title="Core capabilities">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {data.featureGroups.map((group) => (
             <div key={group.title}>
@@ -212,8 +197,8 @@ export function CaseStudyTechnicalSections({
         </div>
       </CaseStudyRow>
 
-      <CaseStudyRow title="Architecture">
-        <ArchitectureFlow steps={data.architecture} />
+      <CaseStudyRow id="architecture" title="Architecture">
+        <ArchitectureDiagram variant={diagramVariant} />
 
         <div className="mt-10 grid grid-cols-1 gap-5 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-3">
           {data.backendLayers.map((layer) => (
@@ -227,7 +212,7 @@ export function CaseStudyTechnicalSections({
         </div>
       </CaseStudyRow>
 
-      <CaseStudyRow title={flowsTitle}>
+      <CaseStudyRow id="flows" title={flowsTitle}>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {data.requestFlows.map((flow) => (
             <div key={flow.title}>
@@ -263,11 +248,11 @@ export function CaseStudyTechnicalSections({
         </div>
       </CaseStudyRow>
 
-      <CaseStudyRow title="Technology stack">
+      <CaseStudyRow id="stack" title="Technology stack">
         <StackGroups stack={data.stack} />
       </CaseStudyRow>
 
-      <CaseStudyRow title="Engineering challenges">
+      <CaseStudyRow id="challenges" title="Engineering challenges">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {data.challenges.map((item) => (
             <div key={item.title} className="border-t border-line pt-4">
@@ -282,7 +267,7 @@ export function CaseStudyTechnicalSections({
         </div>
       </CaseStudyRow>
 
-      <CaseStudyRow title={securityTitle}>
+      <CaseStudyRow id="security" title={securityTitle}>
         <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
           {data.securityDecisions.map((decision) => (
             <li
@@ -296,7 +281,7 @@ export function CaseStudyTechnicalSections({
         </ul>
       </CaseStudyRow>
 
-      <CaseStudyRow title="Lessons learned">
+      <CaseStudyRow id="lessons" title="Lessons learned">
         <ul className="space-y-2.5">
           {data.lessons.map((lesson) => (
             <li

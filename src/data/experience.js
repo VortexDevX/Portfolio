@@ -2,7 +2,6 @@ export const profile = {
   name: "Vaibhav Patel",
   fullName: "Patel Vaibhav H.",
   role: "Full-Stack Developer",
-  headline: "Full-Stack Developer & Computer Engineering Student",
   summary:
     "Multi-tenant SaaS, real-time dashboards, and backend APIs built with React, Next.js, Node.js, TypeScript, MongoDB, and PostgreSQL.",
   location: "Ahmedabad, India",

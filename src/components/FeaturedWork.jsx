@@ -79,8 +79,148 @@ function ExternalAction({ href, children }) {
   );
 }
 
+function TagRow({ slug, fallbackStack }) {
+  const tags = CARD_TAGS[slug] || fallbackStack.slice(0, 3);
+  return (
+    <div className="mt-5 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <SoftTag key={tag}>{tag}</SoftTag>
+      ))}
+    </div>
+  );
+}
+
+function ProjectActions({ project, label = "View project", className = "mt-7" }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+      <ProjectLink href={`/projects/${project.slug}`}>{label}</ProjectLink>
+      {project.links.live && (
+        <ExternalAction href={project.links.live}>Live site</ExternalAction>
+      )}
+      {project.links.github && (
+        <ExternalAction href={project.links.github}>GitHub</ExternalAction>
+      )}
+    </div>
+  );
+}
+
+function AutoSecureSpread({ project }) {
+  return (
+    <article className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-8">
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label="Open AutoSecure case study"
+          className="relative block rounded-2xl bg-tint-autosecure p-4 sm:p-6 lg:p-8 lg:pb-10 lg:pr-24"
+        >
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_136px] sm:items-end lg:block">
+            <div className="relative aspect-[1863/965] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-plate">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                width={1863}
+                height={965}
+                priority
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 62vw, 720px"
+                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </div>
+
+            <div className="mx-auto w-[176px] sm:mx-0 sm:w-[136px] lg:absolute lg:bottom-4 lg:right-4 lg:w-[144px] xl:w-[152px]">
+              <DeviceFrame
+                src="/texture/android-app.webp"
+                alt="AutoSecure Android companion app screen"
+                className="transition-transform duration-300 ease-out lg:group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      <div className="lg:col-span-4">
+        <h3 className="font-display text-[clamp(1.625rem,2.4vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
+          >
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-1.5 max-w-[38ch] text-pretty text-base leading-[1.65] text-ink-secondary">
+          {SHORT_PITCH.autosecure}
+        </p>
+        <TagRow slug={project.slug} fallbackStack={project.stack} />
+        <div className="mt-7 flex flex-wrap gap-3">
+          <ProjectLink href={`/projects/${project.slug}`}>
+            Read case study
+          </ProjectLink>
+          {project.links.live && (
+            <ExternalAction href={project.links.live}>Live site</ExternalAction>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ChronicleSpread({ project }) {
+  const [chronicleMode, setChronicleMode] = useState("dark");
+
+  return (
+    <article className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="order-2 lg:order-1 lg:col-span-4">
+        <h3 className="font-display text-[clamp(1.625rem,2.4vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
+          >
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-1.5 max-w-[38ch] text-pretty text-base leading-[1.65] text-ink-secondary">
+          {SHORT_PITCH.chronicle}
+        </p>
+        <TagRow slug={project.slug} fallbackStack={project.stack} />
+        <div className="mt-6">
+          <ThemeSwitcher mode={chronicleMode} onChange={setChronicleMode} />
+        </div>
+        <div className="mt-7 flex flex-col items-start gap-3">
+          <ProjectLink href={`/projects/${project.slug}`}>
+            Read case study
+          </ProjectLink>
+          <div className="flex flex-wrap gap-3">
+            {project.links.live && (
+              <ExternalAction href={project.links.live}>
+                Live site
+              </ExternalAction>
+            )}
+            {project.links.github && (
+              <ExternalAction href={project.links.github}>GitHub</ExternalAction>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="order-1 lg:order-2 lg:col-span-8">
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label="Open Chronicle case study"
+          className="group block"
+        >
+          <ChronicleStage
+            mode={chronicleMode}
+            darkSrc={project.image}
+            darkAlt={project.imageAlt}
+            lightSrc={project.secondaryImage}
+            lightAlt={project.secondaryImageAlt}
+          />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 function SecondaryCard({ project, className = "" }) {
-  const tags = CARD_TAGS[project.slug] || project.stack.slice(0, 3);
   const tint = TINT_CLASS[project.slug] || "bg-subtle";
 
   return (
@@ -114,30 +254,55 @@ function SecondaryCard({ project, className = "" }) {
         <p className="mt-1 max-w-[46ch] text-pretty text-base leading-[1.6] text-ink-secondary">
           {SHORT_PITCH[project.slug] || project.summary}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <SoftTag key={tag}>{tag}</SoftTag>
-          ))}
-        </div>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-          <ProjectLink href={`/projects/${project.slug}`}>
-            View project
-          </ProjectLink>
-          {project.links.live && (
-            <ExternalAction href={project.links.live}>Live site</ExternalAction>
-          )}
-          {project.links.github && (
-            <ExternalAction href={project.links.github}>GitHub</ExternalAction>
-          )}
-        </div>
+        <TagRow slug={project.slug} fallbackStack={project.stack} />
+        <ProjectActions project={project} className="mt-auto pt-6" />
+      </div>
+    </article>
+  );
+}
+
+function ValorantSpread({ project }) {
+  return (
+    <article className="group grid grid-cols-1 items-center gap-8 border-t border-line pt-16 sm:pt-20 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-7">
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label="View Valorant Circuit project details"
+          className="block overflow-hidden rounded-2xl bg-tint-valorant p-4 sm:p-6"
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-plate">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              width={1914}
+              height={1075}
+              sizes="(max-width: 1023px) 100vw, 720px"
+              className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
+            />
+          </div>
+        </Link>
+      </div>
+
+      <div className="lg:col-span-5">
+        <h3 className="font-display text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
+          >
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-1.5 max-w-[42ch] text-pretty text-base leading-[1.65] text-ink-secondary">
+          {SHORT_PITCH["valorant-circuit"]}
+        </p>
+        <TagRow slug={project.slug} fallbackStack={project.stack} />
+        <ProjectActions project={project} />
       </div>
     </article>
   );
 }
 
 export default function FeaturedWork() {
-  const [chronicleMode, setChronicleMode] = useState("dark");
-
   const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
   const autosecure = bySlug.autosecure;
   const chronicle = bySlug.chronicle;
@@ -163,129 +328,9 @@ export default function FeaturedWork() {
       </div>
 
       <div className="space-y-20 sm:space-y-28 lg:space-y-32">
-        {/* AutoSecure — asymmetric feature spread */}
-        <article className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <Link
-              href={`/projects/${autosecure.slug}`}
-              aria-label="Open AutoSecure case study"
-              className="relative block rounded-2xl bg-tint-autosecure p-4 sm:p-6 lg:p-8 lg:pb-10 lg:pr-24"
-            >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_136px] sm:items-end lg:block">
-                <div className="relative aspect-[1863/965] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-plate">
-                  <Image
-                    src={autosecure.image}
-                    alt={autosecure.imageAlt}
-                    width={1863}
-                    height={965}
-                    priority
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 62vw, 720px"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
-                  />
-                </div>
+        <AutoSecureSpread project={autosecure} />
+        <ChronicleSpread project={chronicle} />
 
-                <div className="mx-auto w-[176px] sm:mx-0 sm:w-[136px] lg:absolute lg:bottom-4 lg:right-4 lg:w-[144px] xl:w-[152px]">
-                  <DeviceFrame
-                    src="/texture/android-app.webp"
-                    alt="AutoSecure Android companion app screen"
-                    className="transition-transform duration-300 ease-out lg:group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none"
-                  />
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          <div className="lg:col-span-4">
-            <h3 className="font-display text-[clamp(1.625rem,2.4vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
-              <Link
-                href={`/projects/${autosecure.slug}`}
-                className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
-              >
-                {autosecure.title}
-              </Link>
-            </h3>
-            <p className="mt-1.5 max-w-[38ch] text-pretty text-base leading-[1.65] text-ink-secondary">
-              {SHORT_PITCH.autosecure}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {CARD_TAGS.autosecure.map((tag) => (
-                <SoftTag key={tag}>{tag}</SoftTag>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ProjectLink href={`/projects/${autosecure.slug}`}>
-                Read case study
-              </ProjectLink>
-              {autosecure.links.live && (
-                <ExternalAction href={autosecure.links.live}>
-                  Live site
-                </ExternalAction>
-              )}
-            </div>
-          </div>
-        </article>
-
-        {/* Chronicle — reversed asymmetric spread with interactive Dark/Light switch */}
-        <article className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="order-2 lg:order-1 lg:col-span-4">
-            <h3 className="font-display text-[clamp(1.625rem,2.4vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
-              <Link
-                href={`/projects/${chronicle.slug}`}
-                className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
-              >
-                {chronicle.title}
-              </Link>
-            </h3>
-            <p className="mt-1.5 max-w-[38ch] text-pretty text-base leading-[1.65] text-ink-secondary">
-              {SHORT_PITCH.chronicle}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {CARD_TAGS.chronicle.map((tag) => (
-                <SoftTag key={tag}>{tag}</SoftTag>
-              ))}
-            </div>
-            <div className="mt-6">
-              <ThemeSwitcher mode={chronicleMode} onChange={setChronicleMode} />
-            </div>
-            <div className="mt-7 flex flex-col items-start gap-3">
-              <ProjectLink href={`/projects/${chronicle.slug}`}>
-                Read case study
-              </ProjectLink>
-              {(chronicle.links.live || chronicle.links.github) && (
-                <div className="flex flex-wrap gap-3">
-                  {chronicle.links.live && (
-                    <ExternalAction href={chronicle.links.live}>
-                      Live site
-                    </ExternalAction>
-                  )}
-                  {chronicle.links.github && (
-                    <ExternalAction href={chronicle.links.github}>
-                      GitHub
-                    </ExternalAction>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="order-1 lg:order-2 lg:col-span-8">
-            <Link
-              href={`/projects/${chronicle.slug}`}
-              aria-label="Open Chronicle case study"
-              className="group block"
-            >
-              <ChronicleStage
-                mode={chronicleMode}
-                darkSrc={chronicle.image}
-                darkAlt={chronicle.imageAlt}
-                lightSrc={chronicle.secondaryImage}
-                lightAlt={chronicle.secondaryImageAlt}
-              />
-            </Link>
-          </div>
-        </article>
-
-        {/* Secondary asymmetric row: ShadowCore (7) + Luxora (5) */}
         {shadowcore && luxora && (
           <div className="grid grid-cols-1 gap-14 border-t border-line pt-16 sm:pt-20 lg:grid-cols-12 lg:items-stretch lg:gap-10">
             <SecondaryCard project={shadowcore} className="lg:col-span-7" />
@@ -293,63 +338,7 @@ export default function FeaturedWork() {
           </div>
         )}
 
-        {/* Valorant Circuit — compact full-width horizontal split */}
-        {valorant && (
-          <article className="group grid grid-cols-1 items-center gap-8 border-t border-line pt-16 sm:pt-20 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <Link
-                href={`/projects/${valorant.slug}`}
-                aria-label="View Valorant Circuit project details"
-                className="block overflow-hidden rounded-2xl bg-tint-valorant p-4 sm:p-6"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-plate">
-                  <Image
-                    src={valorant.image}
-                    alt={valorant.imageAlt}
-                    width={1914}
-                    height={1075}
-                    sizes="(max-width: 1023px) 100vw, 720px"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
-                  />
-                </div>
-              </Link>
-            </div>
-
-            <div className="lg:col-span-5">
-              <h3 className="font-display text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
-                <Link
-                  href={`/projects/${valorant.slug}`}
-                  className="inline-flex min-h-[44px] items-center transition-colors duration-200 hover:text-accent motion-reduce:transition-none"
-                >
-                  {valorant.title}
-                </Link>
-              </h3>
-              <p className="mt-1.5 max-w-[42ch] text-pretty text-base leading-[1.65] text-ink-secondary">
-                {SHORT_PITCH["valorant-circuit"]}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {CARD_TAGS["valorant-circuit"].map((tag) => (
-                  <SoftTag key={tag}>{tag}</SoftTag>
-                ))}
-              </div>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <ProjectLink href={`/projects/${valorant.slug}`}>
-                  View project
-                </ProjectLink>
-                {valorant.links.live && (
-                  <ExternalAction href={valorant.links.live}>
-                    Live site
-                  </ExternalAction>
-                )}
-                {valorant.links.github && (
-                  <ExternalAction href={valorant.links.github}>
-                    GitHub
-                  </ExternalAction>
-                )}
-              </div>
-            </div>
-          </article>
-        )}
+        {valorant && <ValorantSpread project={valorant} />}
       </div>
     </section>
   );

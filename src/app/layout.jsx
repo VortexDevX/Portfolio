@@ -1,6 +1,28 @@
 import "./globals.css";
 import localFont from "next/font/local";
 import MotionProvider from "../components/MotionProvider";
+import { education, profile } from "../data/experience";
+
+const PERSON_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.fullName,
+  jobTitle: profile.role,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  description: profile.summary,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ahmedabad",
+    addressCountry: "IN",
+  },
+  alumniOf: education.map((item) => ({
+    "@type": "CollegeOrUniversity",
+    name: item.institution,
+  })),
+  sameAs: [profile.github, profile.linkedin],
+}).replace(/</g, "\\u003c");
 
 const body = localFont({
   src: "./fonts/IBMPlexSans-Variable.woff2",
@@ -100,6 +122,10 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body className="bg-canvas text-ink font-sans antialiased overflow-x-clip selection:bg-accent-soft selection:text-accent">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: PERSON_JSON_LD }}
+        />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

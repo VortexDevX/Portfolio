@@ -1,5 +1,4 @@
 export const chronicleCaseStudy = {
-  eyebrow: "Full-Stack & Android Case Study",
   title: "Chronicle",
   subtitle:
     "Self-Hosted Media Tracker, Novel Reader, and Android Companion",
@@ -112,16 +111,6 @@ export const chronicleCaseStudy = {
       "Vitest & Playwright CI",
     ],
   },
-  architecture: [
-    "Browser or Kotlin Android WebView",
-    "Next.js App Router UI & Route Handlers",
-    "proxy.ts origin CORS allowlist & preflight",
-    "Auth/ownership guards (JWT httpOnly cookies)",
-    "Domain services under lib/services/* & lib/novels/*",
-    "MongoDB via Mongoose (user_id scoped records)",
-    "Private Cloudflare R2 bucket for novel chapters & covers",
-    "Bounded cron check -> Firebase FCM & Telegram delivery",
-  ],
   backendLayers: [
     {
       title: "API Routes (app/api/*)",

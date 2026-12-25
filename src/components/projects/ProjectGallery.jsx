@@ -2,14 +2,16 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import DeviceFrame from "../DeviceFrame";
+import ImageLightbox from "./ImageLightbox";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function ProjectGallery({ media, tintClass = "bg-subtle" }) {
   const [index, setIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const prefersReduced = useReducedMotion();
   const tabRefs = useRef([]);
 
@@ -41,21 +43,23 @@ export default function ProjectGallery({ media, tintClass = "bg-subtle" }) {
     <div className="space-y-4">
       <div className={`rounded-2xl ${tintClass} p-4 sm:p-6 lg:p-8`}>
         <div className="relative flex min-h-[300px] items-center justify-center sm:min-h-[420px] lg:min-h-[500px]">
-          <motion.div
+          <motion.button
             key={active.src}
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`Enlarge ${active.title} screenshot`}
             initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={
               prefersReduced ? { duration: 0 } : { duration: 0.24, ease: EASE }
             }
-            className="flex w-full items-center justify-center"
+            className="flex w-full cursor-zoom-in items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {isPortrait ? (
               <div className="mx-auto w-[210px] sm:w-[240px]">
                 <DeviceFrame
                   src={active.src}
                   alt={active.alt}
-                  priority
                   sizes="(max-width: 639px) 240px, 320px"
                 />
               </div>
@@ -71,7 +75,7 @@ export default function ProjectGallery({ media, tintClass = "bg-subtle" }) {
                 />
               </div>
             )}
-          </motion.div>
+          </motion.button>
         </div>
 
         <div className="mt-5 flex flex-col gap-4 border-t border-ink/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -85,15 +89,14 @@ export default function ProjectGallery({ media, tintClass = "bg-subtle" }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a
-              href={active.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-surface px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-surface px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
             >
-              <span>Full image</span>
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 text-ink-muted" />
-            </a>
+              <Maximize2 aria-hidden="true" className="h-3.5 w-3.5 text-ink-muted" />
+              <span>Full size</span>
+            </button>
             <button
               type="button"
               onClick={() => goTo(index - 1)}
@@ -148,6 +151,15 @@ export default function ProjectGallery({ media, tintClass = "bg-subtle" }) {
             );
           })}
         </div>
+      )}
+
+      {lightboxOpen && (
+        <ImageLightbox
+          items={media}
+          index={index}
+          onIndexChange={setIndex}
+          onClose={() => setLightboxOpen(false)}
+        />
       )}
     </div>
   );

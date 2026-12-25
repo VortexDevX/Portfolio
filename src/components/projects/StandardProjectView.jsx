@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { ArrowUpRight, Lock } from "lucide-react";
+import InspectablePlate from "./InspectablePlate";
 
 const TINT_BY_SLUG = {
   shadowcore: "bg-tint-shadowcore",
@@ -68,18 +68,12 @@ export default function StandardProjectView({ project }) {
       </section>
 
       <section className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
-        <div className={`rounded-2xl ${tintClass} p-4 sm:p-6 lg:p-8`}>
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-plate">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 1180px"
-              className="object-contain bg-surface"
-            />
-          </div>
-        </div>
+        <InspectablePlate
+          src={project.image}
+          alt={project.imageAlt}
+          title={project.title}
+          tintClass={tintClass}
+        />
       </section>
 
       <section className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 border-t border-line px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:px-12">
